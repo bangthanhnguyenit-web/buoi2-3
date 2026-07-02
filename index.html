@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập JavaScript - Buổi 2-3</title>
+    <!-- Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-code brand-icon"></i>
+                <h2>CyberSoft</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="bai-1" id="tab-btn-1">
+                    <span class="nav-number">01</span>
+                    <span class="nav-text"><i class="fa-solid fa-hand-holding-dollar"></i> Tiền lương</span>
+                </button>
+                <button class="nav-item" data-tab="bai-2" id="tab-btn-2">
+                    <span class="nav-number">02</span>
+                    <span class="nav-text"><i class="fa-solid fa-calculator"></i> Trung bình</span>
+                </button>
+                <button class="nav-item" data-tab="bai-3" id="tab-btn-3">
+                    <span class="nav-number">03</span>
+                    <span class="nav-text"><i class="fa-solid fa-dollar-sign"></i> Quy đổi USD</span>
+                </button>
+                <button class="nav-item" data-tab="bai-4" id="tab-btn-4">
+                    <span class="nav-number">04</span>
+                    <span class="nav-text"><i class="fa-solid fa-draw-polygon"></i> H.Chữ Nhật</span>
+                </button>
+                <button class="nav-item" data-tab="bai-5" id="tab-btn-5">
+                    <span class="nav-number">05</span>
+                    <span class="nav-text"><i class="fa-solid fa-list-ol"></i> Tổng 2 ký số</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>JS Homework - Buổi 2-3</p>
+                <span class="badge">Basic</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            <!-- Alert Banner -->
+            <div class="top-info-banner">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Giao diện thiết kế theo mô hình 3 khối, dễ dàng nhập liệu và xem ngay kết quả!</span>
+            </div>
+
+            <!-- Tab 1: Tính tiền lương nhân viên -->
+            <section id="bai-1" class="tab-content active">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="header-icon orange-bg">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <div>
+                            <h3>Tính Tiền Lương Nhân Viên</h3>
+                            <p class="subtitle">Tính tiền lương nhân viên dựa trên lương một ngày và số ngày làm</p>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Accoridon -->
+                    <details class="suggestions-details" open>
+                        <summary><i class="fa-regular fa-lightbulb"></i> Gợi ý nghiệp vụ</summary>
+                        <div class="details-content">
+                            <ul>
+                                <li><strong>Công thức:</strong> Lương = Lương 1 ngày * số ngày làm</li>
+                                <li>Lương một ngày mặc định là: <strong>100.000đ</strong></li>
+                                <li>Người dùng nhập vào số ngày làm việc thực tế.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <form id="form-tinh-luong" class="form-grid" onsubmit="event.preventDefault();">
+                        <div class="input-group">
+                            <label for="l-luong-ngay">Nhập lương một ngày (VND)</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-money-bill-wave input-icon"></i>
+                                <input type="number" id="l-luong-ngay" value="100000" placeholder="Mặc định 100,000" min="0" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="l-ngay-lam">Số ngày làm việc</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-calendar-day input-icon"></i>
+                                <input type="number" id="l-ngay-lam" placeholder="Ví dụ: 26" min="0" max="365" step="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions span-all">
+                            <button type="button" class="btn btn-primary" id="btn-tinh-luong">
+                                <i class="fa-solid fa-calculator"></i> Tính Lương
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Result Container -->
+                    <div id="result-tinh-luong" class="result-card hidden">
+                        <div class="result-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="result-body">
+                            <h4 id="result-title-l">Tổng lương nhân viên</h4>
+                            <p id="result-desc-l">Tổng tiền lương: 2,600,000 đ</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Tính giá trị trung bình -->
+            <section id="bai-2" class="tab-content">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="header-icon green-bg">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <div>
+                            <h3>Tính Giá Trị Trung Bình</h3>
+                            <p class="subtitle">Nhập vào 5 số thực, tính giá trị trung bình của chúng</p>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Accoridon -->
+                    <details class="suggestions-details" open>
+                        <summary><i class="fa-regular fa-lightbulb"></i> Gợi ý nghiệp vụ</summary>
+                        <div class="details-content">
+                            <ul>
+                                <li><strong>Công thức:</strong> Trung bình = (Số 1 + Số 2 + Số 3 + Số 4 + Số 5) / 5</li>
+                                <li>Hỗ trợ cả số thực (số thập phân, ví dụ: 2.5, 3.4).</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <form id="form-trung-binh" class="form-grid" onsubmit="event.preventDefault();">
+                        <div class="input-group">
+                            <label for="tb-so-1">Nhập số thứ 1</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-arrow-right-to-bracket input-icon"></i>
+                                <input type="number" id="tb-so-1" placeholder="Nhập số thứ 1" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tb-so-2">Nhập số thứ 2</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-arrow-right-to-bracket input-icon"></i>
+                                <input type="number" id="tb-so-2" placeholder="Nhập số thứ 2" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tb-so-3">Nhập số thứ 3</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-arrow-right-to-bracket input-icon"></i>
+                                <input type="number" id="tb-so-3" placeholder="Nhập số thứ 3" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tb-so-4">Nhập số thứ 4</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-arrow-right-to-bracket input-icon"></i>
+                                <input type="number" id="tb-so-4" placeholder="Nhập số thứ 4" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="tb-so-5">Nhập số thứ 5</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-arrow-right-to-bracket input-icon"></i>
+                                <input type="number" id="tb-so-5" placeholder="Nhập số thứ 5" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions span-all">
+                            <button type="button" class="btn btn-primary" id="btn-trung-binh">
+                                <i class="fa-solid fa-square-poll-horizontal"></i> Tính Trung Bình
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Result Container -->
+                    <div id="result-trung-binh" class="result-card hidden">
+                        <div class="result-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="result-body">
+                            <h4 id="result-title-tb">Giá trị trung bình</h4>
+                            <p id="result-desc-tb">Kết quả trung bình cộng: 3.3</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Quy đổi tiền -->
+            <section id="bai-3" class="tab-content">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="header-icon red-bg">
+                            <i class="fa-solid fa-comments-dollar"></i>
+                        </div>
+                        <div>
+                            <h3>Quy Đổi Tiền (USD sang VND)</h3>
+                            <p class="subtitle">Đổi số tiền từ đô la Mỹ (USD) sang Việt Nam Đồng (VND)</p>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Accoridon -->
+                    <details class="suggestions-details" open>
+                        <summary><i class="fa-regular fa-lightbulb"></i> Gợi ý nghiệp vụ</summary>
+                        <div class="details-content">
+                            <ul>
+                                <li>Tỷ giá mặc định hiện tại: <strong>1 USD = 23,500 VND</strong></li>
+                                <li><strong>Ví dụ:</strong> Nhập vào 2 USD sẽ quy đổi ra 47,000 VND.</li>
+                                <li>Sử dụng NumberFormat để hiển thị đẹp hơn.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <form id="form-quy-doi" class="form-grid" onsubmit="event.preventDefault();">
+                        <div class="input-group">
+                            <label for="qd-usd">Nhập số tiền USD</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-dollar-sign input-icon"></i>
+                                <input type="number" id="qd-usd" placeholder="Nhập số tiền USD" min="0" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions span-all">
+                            <button type="button" class="btn btn-primary" id="btn-quy-doi">
+                                <i class="fa-solid fa-money-bill-transfer"></i> Quy Đổi Tiền
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Result Container -->
+                    <div id="result-quy-doi" class="result-card hidden">
+                        <div class="result-icon">
+                            <i class="fa-solid fa-circle-dollar-to-slot"></i>
+                        </div>
+                        <div class="result-body">
+                            <h4 id="result-title-qd">Kết quả quy đổi</h4>
+                            <p id="result-desc-qd">Quy đổi: 47,000 VND</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Tính diện tích, chu vi hình chữ nhật -->
+            <section id="bai-4" class="tab-content">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="header-icon blue-bg">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                        </div>
+                        <div>
+                            <h3>Tính Diện Tích & Chu Vi HCN</h3>
+                            <p class="subtitle">Tính diện tích và chu vi hình chữ nhật khi biết hai cạnh</p>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Accoridon -->
+                    <details class="suggestions-details" open>
+                        <summary><i class="fa-regular fa-lightbulb"></i> Gợi ý nghiệp vụ</summary>
+                        <div class="details-content">
+                            <ul>
+                                <li><strong>Diện tích:</strong> dài * rộng</li>
+                                <li><strong>Chu vi:</strong> (dài + rộng) * 2</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <form id="form-hcn" class="form-grid" onsubmit="event.preventDefault();">
+                        <div class="input-group">
+                            <label for="hcn-dai">Nhập chiều dài</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-left-right input-icon"></i>
+                                <input type="number" id="hcn-dai" placeholder="Nhập chiều dài" min="0" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="hcn-rong">Nhập chiều rộng</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-up-down input-icon"></i>
+                                <input type="number" id="hcn-rong" placeholder="Nhập chiều rộng" min="0" step="any" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions span-all">
+                            <button type="button" class="btn btn-primary" id="btn-hcn">
+                                <i class="fa-solid fa-calculator"></i> Tính Toán
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Result Container -->
+                    <div id="result-hcn" class="result-card hidden">
+                        <div class="result-icon">
+                            <i class="fa-solid fa-shapes"></i>
+                        </div>
+                        <div class="result-body">
+                            <h4 id="result-title-hcn">Kết quả hình chữ nhật</h4>
+                            <p id="result-desc-hcn">Diện tích: 50 | Chu vi: 30</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 5: Tính tổng 2 ký số -->
+            <section id="bai-5" class="tab-content">
+                <div class="card glass-card">
+                    <div class="card-header">
+                        <div class="header-icon purple-bg">
+                            <i class="fa-solid fa-fingerprint"></i>
+                        </div>
+                        <div>
+                            <h3>Tính Tổng 2 Ký Số</h3>
+                            <p class="subtitle">Nhập vào 1 số có 2 chữ số và tính tổng các chữ số của nó</p>
+                        </div>
+                    </div>
+
+                    <!-- Suggestions Accoridon -->
+                    <details class="suggestions-details" open>
+                        <summary><i class="fa-regular fa-lightbulb"></i> Gợi ý nghiệp vụ</summary>
+                        <div class="details-content">
+                            <ul>
+                                <li>Chương trình yêu cầu nhập số có đúng <strong>2 chữ số</strong> (từ 10 đến 99, hoặc từ -99 đến -10).</li>
+                                <li><strong>Ví dụ:</strong> 12 => Tổng là 1 + 2 = 3. 44 => Tổng là 4 + 4 = 8.</li>
+                                <li><strong>Thuật toán:</strong>
+                                    <ul>
+                                        <li>Hàng chục = Math.floor(số / 10)</li>
+                                        <li>Hàng đơn vị = số % 10</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <form id="form-ky-so" class="form-grid" onsubmit="event.preventDefault();">
+                        <div class="input-group">
+                            <label for="ks-so">Nhập số có 2 chữ số</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-input-numeric input-icon"></i>
+                                <input type="number" id="ks-so" placeholder="Ví dụ: 12 hoặc 44" min="10" max="99" step="1" required>
+                            </div>
+                        </div>
+
+                        <div class="form-actions span-all">
+                            <button type="button" class="btn btn-primary" id="btn-ky-so">
+                                <i class="fa-solid fa-plus-minus"></i> Tính Tổng
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Result Container -->
+                    <div id="result-ky-so" class="result-card hidden">
+                        <div class="result-icon">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <div class="result-body">
+                            <h4 id="result-title-ks">Tổng các chữ số</h4>
+                            <p id="result-desc-ks">Tổng: 8</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Main JS -->
+    <script src="main.js"></script>
+</body>
+</html>
